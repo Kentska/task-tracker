@@ -7,29 +7,39 @@
 
 //Application information
 const appName: string = "Task Tracker";
-let appVersion: string = "1.0.0";
+const appVersion: string = "1.0.0";
 
 // // Task information
 const taskTitle: string = "Learn TypeScript";
 const taskDescription: string = "Practice TypeScript fundamentals";
-let priority: number = 3;
-let estimatedMinutes: number = 60;
+const priority: number = 3;
+const estimatedMinutes: number = 60;
 
-let spentMinutes: number = 20;
-let isCompleted: boolean = false;
+let spentMinutes: number = 45;
+let isCompleted: boolean = true;
 
 //Handle missing information
 const displayTitle = taskTitle || "Untitled Task";
 const displayDescription = taskDescription || "No description provided";
 
+// Calculate time information
+let remainingMinutes = estimatedMinutes - spentMinutes;
+let exceededMinutes = 0;
+
 const timeUsedPercentage = (spentMinutes / estimatedMinutes) * 100;
+
+// Handle exceeded time
+if (remainingMinutes < 0) {
+  exceededMinutes = -remainingMinutes;
+  remainingMinutes = 0;
+}
 
 // Determine task status
 const status = isCompleted ? "Completed" : " Not completed";
-// console.log(`Status: ${status}`);
 
 // Determine priority label
-let priorityLabel: string = "";
+let priorityLabel: string;
+
 switch (priority) {
   case 1:
     priorityLabel = "Low";
@@ -46,36 +56,8 @@ switch (priority) {
   default:
     priorityLabel = "Unknown";
 }
-// console.log(`Priority level:  ${priorityLabel}`);
 
-// console.log(
-//   `${appName}: Återstående tid`,
-//   `${estimatedMinutes - spentMinutes} minuter`,
-// );
-// const timeUsedPrecentage = Math.round((spentMinutes / estimatedMinutes) * 100);
-// console.log(`Time used: ${timeUsedPrecentage}%`);
-
-// const appName: string = "Task Tracker";
-// const taskDescription: string = "Practice TypeScript fundamentals";
-
-// console.log(`Application: ${appName || "Untitled task"}`);
-// console.log(
-//   `Task description: ${taskDescription || "No description provided"}`,
-// );
-
-// const estimatedMinutes: number = 60;
-// const spentMinutes: number = 75;
-const spentMoreThanEstimated = spentMinutes > estimatedMinutes;
-let remainingMinutes: number = 0;
-let overtimeMinutes: number = 0;
-if (spentMoreThanEstimated) {
-  overtimeMinutes = spentMinutes - estimatedMinutes;
-} else {
-  remainingMinutes = estimatedMinutes - spentMinutes;
-}
-// console.log(`Remaining time: ${remainingMinutes} minutes`);
-// console.log(`Overtime: ${overtimeMinutes} minutes`);
-
+// Display task information
 console.log(
   `===============================
  ${appName} - Version ${appVersion}
@@ -94,9 +76,26 @@ Time information
 Estimated time: ${estimatedMinutes} minutes
 Spent time: ${spentMinutes} minutes
 Remaining time: ${remainingMinutes} minutes
-Overtime: ${overtimeMinutes} minutes
+Overtime: ${exceededMinutes} minutes
 Time used: ${timeUsedPercentage}%
 
 ===============================
 `,
 );
+
+// Display priority warning
+if (priority === 3 && !isCompleted) {
+  console.log("Warning: This task has high priority");
+}
+
+// Display time warnings
+if (spentMinutes > estimatedMinutes) {
+  console.log("Warning: Estimated time exceeded!");
+} else if (spentMinutes === estimatedMinutes && !isCompleted) {
+  console.log("Warning: No estimated time remaining!");
+}
+
+// Display completion message
+if (isCompleted) {
+  console.log("Great job! This task is completed!");
+}
