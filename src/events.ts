@@ -1,4 +1,9 @@
-import { addTask, updateTask, getTaskById, validateTask } from "./tasks.js";
+import {
+  addTask,
+  updateTask,
+  getTaskById,
+  validateTask,
+} from "./tasks.js";
 
 import {
   renderApp,
@@ -12,27 +17,39 @@ const editingTaskId = getEditingTaskId();
 
 function initializeFormEvents(): void {
   const newTaskButton =
-    document.querySelector<HTMLButtonElement>("#new-task-button");
+    document.querySelector<HTMLButtonElement>(
+      "#new-task-button",
+    );
 
-  const cancelTaskButton = document.querySelector<HTMLButtonElement>(
-    "#cancel-task-button",
+  const cancelTaskButton =
+    document.querySelector<HTMLButtonElement>(
+      "#cancel-task-button",
+    );
+
+  const formSection = document.querySelector<HTMLElement>(
+    "#task-form-section",
   );
 
-  const formSection = document.querySelector<HTMLElement>("#task-form-section");
+  const form =
+    document.querySelector<HTMLFormElement>("#task-form");
 
-  const form = document.querySelector<HTMLFormElement>("#task-form");
-
-  const titleInput = document.querySelector<HTMLInputElement>("#task-title");
+  const titleInput =
+    document.querySelector<HTMLInputElement>("#task-title");
 
   const descriptionInput =
-    document.querySelector<HTMLTextAreaElement>("#task-description");
+    document.querySelector<HTMLTextAreaElement>(
+      "#task-description",
+    );
 
   const priorityInput =
-    document.querySelector<HTMLSelectElement>("#task-priority");
+    document.querySelector<HTMLSelectElement>(
+      "#task-priority",
+    );
 
-  const estimatedMinutesInput = document.querySelector<HTMLInputElement>(
-    "#task-estimated-minutes",
-  );
+  const estimatedMinutesInput =
+    document.querySelector<HTMLInputElement>(
+      "#task-estimated-minutes",
+    );
   if (newTaskButton && formSection) {
     newTaskButton.disabled = false;
 
@@ -41,22 +58,35 @@ function initializeFormEvents(): void {
     });
   }
   if (cancelTaskButton) {
-    cancelTaskButton.addEventListener("click", closeTaskForm);
+    cancelTaskButton.addEventListener(
+      "click",
+      closeTaskForm,
+    );
   }
   // Character counters
 
   if (titleInput) {
-    titleInput.addEventListener("input", updateCharacterCounters);
+    titleInput.addEventListener(
+      "input",
+      updateCharacterCounters,
+    );
   }
 
   if (descriptionInput) {
-    descriptionInput.addEventListener("input", updateCharacterCounters);
+    descriptionInput.addEventListener(
+      "input",
+      updateCharacterCounters,
+    );
   }
 
   // Close form with Escape
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && formSection && !formSection.hidden) {
+    if (
+      event.key === "Escape" &&
+      formSection &&
+      !formSection.hidden
+    ) {
       closeTaskForm();
     }
   });
@@ -86,11 +116,16 @@ function initializeFormEvents(): void {
 
       const priority = priorityInput.value;
 
-      const estimatedMinutes = estimatedMinutesInput.valueAsNumber;
+      const estimatedMinutes =
+        estimatedMinutesInput.valueAsNumber;
 
       // Validate priority
 
-      if (priority !== "low" && priority !== "medium" && priority !== "high") {
+      if (
+        priority !== "low" &&
+        priority !== "medium" &&
+        priority !== "high"
+      ) {
         showFormError("Invalid priority!");
 
         return;
@@ -133,7 +168,12 @@ function initializeFormEvents(): void {
 
         feedbackMessage = "Task updated successfully!";
       } else {
-        const task = addTask(title, priority, estimatedMinutes, description);
+        const task = addTask(
+          title,
+          priority,
+          estimatedMinutes,
+          description,
+        );
 
         if (!task) {
           showFormError("Could not create task!");
@@ -158,15 +198,25 @@ function initializeFormEvents(): void {
 }
 
 export function initializeEvents(): void {
-  const searchInput = document.querySelector<HTMLInputElement>("#task-search");
+  const searchInput =
+    document.querySelector<HTMLInputElement>(
+      "#task-search",
+    );
 
   const statusFilter =
-    document.querySelector<HTMLSelectElement>("#status-filter");
+    document.querySelector<HTMLSelectElement>(
+      "#status-filter",
+    );
 
   const priorityFilter =
-    document.querySelector<HTMLSelectElement>("#priority-filter");
+    document.querySelector<HTMLSelectElement>(
+      "#priority-filter",
+    );
 
-  const sortOrder = document.querySelector<HTMLSelectElement>("#sort-order");
+  const sortOrder =
+    document.querySelector<HTMLSelectElement>(
+      "#sort-order",
+    );
 
   // Search
 
@@ -244,7 +294,8 @@ export function initializeEvents(): void {
 }
 
 function showFeedback(message: string): void {
-  const feedbackElement = document.querySelector("#app-feedback");
+  const feedbackElement =
+    document.querySelector("#app-feedback");
 
   if (feedbackElement) {
     feedbackElement.textContent = message;
@@ -252,14 +303,21 @@ function showFeedback(message: string): void {
 }
 
 function updateCharacterCounters(): void {
-  const titleInput = document.querySelector<HTMLInputElement>("#task-title");
+  const titleInput =
+    document.querySelector<HTMLInputElement>("#task-title");
 
   const descriptionInput =
-    document.querySelector<HTMLTextAreaElement>("#task-description");
+    document.querySelector<HTMLTextAreaElement>(
+      "#task-description",
+    );
 
-  const titleCounter = document.querySelector("#title-counter");
+  const titleCounter = document.querySelector(
+    "#title-counter",
+  );
 
-  const descriptionCounter = document.querySelector("#description-counter");
+  const descriptionCounter = document.querySelector(
+    "#description-counter",
+  );
 
   if (titleInput && titleCounter) {
     titleCounter.textContent = `${titleInput.value.length} / 80 characters`;

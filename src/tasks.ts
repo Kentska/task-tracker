@@ -10,7 +10,11 @@ export function addTask(
   estimatedMinutes: number,
   description?: string,
 ): Task | undefined {
-  const validationError = validateTask(title, estimatedMinutes, description);
+  const validationError = validateTask(
+    title,
+    estimatedMinutes,
+    description,
+  );
 
   if (validationError !== null) {
     console.log(validationError);
@@ -59,7 +63,11 @@ export function updateTask(
     return;
   }
 
-  const validationError = validateTask(title, estimatedMinutes, description);
+  const validationError = validateTask(
+    title,
+    estimatedMinutes,
+    description,
+  );
 
   if (validationError !== null) {
     console.log(validationError);
@@ -76,7 +84,10 @@ export function updateTask(
   console.log(`Task updated: ${task.title}`);
 }
 
-export function updateTaskStatus(id: string, status: TaskStatus): void {
+export function updateTaskStatus(
+  id: string,
+  status: TaskStatus,
+): void {
   const task = getTaskById(id);
 
   if (!task) {
@@ -88,10 +99,15 @@ export function updateTaskStatus(id: string, status: TaskStatus): void {
 
   saveTasks();
 
-  console.log(`Task status updated: ${task.title} (${status})`);
+  console.log(
+    `Task status updated: ${task.title} (${status})`,
+  );
 }
 
-export function addSpentTime(id: string, minutes: number): void {
+export function addSpentTime(
+  id: string,
+  minutes: number,
+): void {
   const task = getTaskById(id);
 
   if (!task) {
@@ -129,10 +145,14 @@ export function removeTask(id: string): void {
 export function searchTasks(query: string): Task[] {
   const searchQuery = query.trim().toLowerCase();
 
-  return tasks.filter((task) => task.title.toLowerCase().includes(searchQuery));
+  return tasks.filter((task) =>
+    task.title.toLowerCase().includes(searchQuery),
+  );
 }
 
-export function getTasksByStatus(status: TaskStatus): Task[] {
+export function getTasksByStatus(
+  status: TaskStatus,
+): Task[] {
   return tasks.filter((task) => task.status === status);
 }
 
@@ -141,27 +161,44 @@ export function getCompletedTasks(): Task[] {
 }
 
 export function getPendingTasks(): Task[] {
-  return tasks.filter((task) => task.status !== "completed");
-}
-
-export function getSortedTasks(taskList: Task[] = tasks): Task[] {
-  return taskList.toSorted((a, b) => a.title.localeCompare(b.title));
-}
-
-export function getTasksSortedByPriority(taskList: Task[] = tasks): Task[] {
-  const priorityOrder: Priority[] = ["high", "medium", "low"];
-
-  return taskList.toSorted(
-    (a, b) =>
-      priorityOrder.indexOf(a.priority) - priorityOrder.indexOf(b.priority),
+  return tasks.filter(
+    (task) => task.status !== "completed",
   );
 }
 
-export function getTaskCount(taskList: Task[] = tasks): number {
+export function getSortedTasks(
+  taskList: Task[] = tasks,
+): Task[] {
+  return taskList.toSorted((a, b) =>
+    a.title.localeCompare(b.title),
+  );
+}
+
+export function getTasksSortedByPriority(
+  taskList: Task[] = tasks,
+): Task[] {
+  const priorityOrder: Priority[] = [
+    "high",
+    "medium",
+    "low",
+  ];
+
+  return taskList.toSorted(
+    (a, b) =>
+      priorityOrder.indexOf(a.priority) -
+      priorityOrder.indexOf(b.priority),
+  );
+}
+
+export function getTaskCount(
+  taskList: Task[] = tasks,
+): number {
   return taskList.length;
 }
 
-export function getPriorityLabel(priority: Priority): string {
+export function getPriorityLabel(
+  priority: Priority,
+): string {
   switch (priority) {
     case "low":
       return "Low";
@@ -219,7 +256,9 @@ export function validateTask(
   return null;
 }
 
-export function initializeTasks(initialTasks: Task[]): void {
+export function initializeTasks(
+  initialTasks: Task[],
+): void {
   tasks.length = 0;
   tasks.push(...initialTasks);
 }

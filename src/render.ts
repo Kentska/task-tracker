@@ -22,21 +22,28 @@ export function getEditingTaskId(): string | null {
 }
 
 export function showFormError(message: string): void {
-  const errorElement = document.querySelector("#form-error");
+  const errorElement =
+    document.querySelector("#form-error");
   if (errorElement) {
     errorElement.textContent = message;
   }
 }
 function showStorageError(message: string): void {
-  const element = document.querySelector<HTMLElement>("#storage-error");
+  const element = document.querySelector<HTMLElement>(
+    "#storage-error",
+  );
 
   if (element) {
     element.textContent = message;
   }
 }
 
-export function showFeedback(message: string, isError = false): void {
-  const element = document.querySelector<HTMLElement>("#app-feedback");
+export function showFeedback(
+  message: string,
+  isError = false,
+): void {
+  const element =
+    document.querySelector<HTMLElement>("#app-feedback");
 
   if (element) {
     element.textContent = message;
@@ -45,14 +52,20 @@ export function showFeedback(message: string, isError = false): void {
 }
 
 export function updateCharacterCounters(): void {
-  const title = document.querySelector<HTMLInputElement>("#task-title");
+  const title =
+    document.querySelector<HTMLInputElement>("#task-title");
   const description =
-    document.querySelector<HTMLTextAreaElement>("#task-description");
+    document.querySelector<HTMLTextAreaElement>(
+      "#task-description",
+    );
 
-  const titleCounter = document.querySelector<HTMLElement>("#title-counter");
-  const descriptionCounter = document.querySelector<HTMLElement>(
-    "#description-counter",
+  const titleCounter = document.querySelector<HTMLElement>(
+    "#title-counter",
   );
+  const descriptionCounter =
+    document.querySelector<HTMLElement>(
+      "#description-counter",
+    );
 
   if (title && titleCounter) {
     titleCounter.textContent = `${title.value.length}/80`;
@@ -64,16 +77,27 @@ export function updateCharacterCounters(): void {
 }
 
 export function openTaskForm(task?: Task): void {
-  const section = document.querySelector<HTMLElement>("#task-form-section");
-  const form = document.querySelector<HTMLFormElement>("#task-form");
-  const heading = document.querySelector<HTMLElement>("#form-heading");
-  const title = document.querySelector<HTMLInputElement>("#task-title");
-  const description =
-    document.querySelector<HTMLTextAreaElement>("#task-description");
-  const priority = document.querySelector<HTMLSelectElement>("#task-priority");
-  const estimated = document.querySelector<HTMLInputElement>(
-    "#task-estimated-minutes",
+  const section = document.querySelector<HTMLElement>(
+    "#task-form-section",
   );
+  const form =
+    document.querySelector<HTMLFormElement>("#task-form");
+  const heading =
+    document.querySelector<HTMLElement>("#form-heading");
+  const title =
+    document.querySelector<HTMLInputElement>("#task-title");
+  const description =
+    document.querySelector<HTMLTextAreaElement>(
+      "#task-description",
+    );
+  const priority =
+    document.querySelector<HTMLSelectElement>(
+      "#task-priority",
+    );
+  const estimated =
+    document.querySelector<HTMLInputElement>(
+      "#task-estimated-minutes",
+    );
 
   if (
     !section ||
@@ -109,8 +133,11 @@ export function openTaskForm(task?: Task): void {
 }
 
 export function closeTaskForm(): void {
-  const section = document.querySelector<HTMLElement>("#task-form-section");
-  const form = document.querySelector<HTMLFormElement>("#task-form");
+  const section = document.querySelector<HTMLElement>(
+    "#task-form-section",
+  );
+  const form =
+    document.querySelector<HTMLFormElement>("#task-form");
 
   editingTaskId = null;
   form?.reset();
@@ -122,15 +149,25 @@ export function closeTaskForm(): void {
   }
 }
 export function getVisibleTasks(): Task[] {
-  const searchInput = document.querySelector<HTMLInputElement>("#task-search");
+  const searchInput =
+    document.querySelector<HTMLInputElement>(
+      "#task-search",
+    );
 
   const statusFilter =
-    document.querySelector<HTMLSelectElement>("#status-filter");
+    document.querySelector<HTMLSelectElement>(
+      "#status-filter",
+    );
 
   const priorityFilter =
-    document.querySelector<HTMLSelectElement>("#priority-filter");
+    document.querySelector<HTMLSelectElement>(
+      "#priority-filter",
+    );
 
-  const sortOrder = document.querySelector<HTMLSelectElement>("#sort-order");
+  const sortOrder =
+    document.querySelector<HTMLSelectElement>(
+      "#sort-order",
+    );
 
   const query = searchInput?.value ?? "";
   const status = statusFilter?.value ?? "all";
@@ -140,11 +177,15 @@ export function getVisibleTasks(): Task[] {
   let visibleTasks = searchTasks(query);
 
   if (status !== "all") {
-    visibleTasks = visibleTasks.filter((task) => task.status === status);
+    visibleTasks = visibleTasks.filter(
+      (task) => task.status === status,
+    );
   }
 
   if (priority !== "all") {
-    visibleTasks = visibleTasks.filter((task) => task.priority === priority);
+    visibleTasks = visibleTasks.filter(
+      (task) => task.priority === priority,
+    );
   }
 
   switch (sort) {
@@ -176,7 +217,8 @@ function createTaskCard(task: Task): HTMLLIElement {
 
   const description = document.createElement("p");
   description.className = "task-description";
-  description.textContent = task.description || "No description provided.";
+  description.textContent =
+    task.description || "No description provided.";
 
   text.append(title, description);
 
@@ -224,9 +266,16 @@ function createTaskCard(task: Task): HTMLLIElement {
   actions.className = "task-actions";
 
   const statusSelect = document.createElement("select");
-  statusSelect.setAttribute("aria-label", `Status for ${task.title}`);
+  statusSelect.setAttribute(
+    "aria-label",
+    `Status for ${task.title}`,
+  );
 
-  const statuses: TaskStatus[] = ["todo", "in-progress", "completed"];
+  const statuses: TaskStatus[] = [
+    "todo",
+    "in-progress",
+    "completed",
+  ];
 
   for (const taskStatus of statuses) {
     const option = document.createElement("option");
@@ -255,7 +304,10 @@ function createTaskCard(task: Task): HTMLLIElement {
   timeButton.type = "button";
   timeButton.className = "button";
   timeButton.textContent = "+15 min";
-  timeButton.setAttribute("aria-label", `Add 15 minutes to ${task.title}`);
+  timeButton.setAttribute(
+    "aria-label",
+    `Add 15 minutes to ${task.title}`,
+  );
 
   timeButton.addEventListener("click", () => {
     addSpentTime(task.id, 15);
@@ -266,7 +318,10 @@ function createTaskCard(task: Task): HTMLLIElement {
   editButton.type = "button";
   editButton.className = "button";
   editButton.textContent = "Edit";
-  editButton.setAttribute("aria-label", `Edit ${task.title}`);
+  editButton.setAttribute(
+    "aria-label",
+    `Edit ${task.title}`,
+  );
 
   editButton.addEventListener("click", () => {
     openTaskForm(task);
@@ -276,7 +331,10 @@ function createTaskCard(task: Task): HTMLLIElement {
   deleteButton.type = "button";
   deleteButton.className = "button button-danger";
   deleteButton.textContent = "Delete";
-  deleteButton.setAttribute("aria-label", `Delete ${task.title}`);
+  deleteButton.setAttribute(
+    "aria-label",
+    `Delete ${task.title}`,
+  );
 
   deleteButton.addEventListener("click", () => {
     if (confirm(`Delete "${task.title}"?`)) {
@@ -290,16 +348,26 @@ function createTaskCard(task: Task): HTMLLIElement {
     }
   });
 
-  actions.append(statusSelect, timeButton, editButton, deleteButton);
+  actions.append(
+    statusSelect,
+    timeButton,
+    editButton,
+    deleteButton,
+  );
   card.append(header, time, date, actions);
 
   return card;
 }
 
-export function renderTasks(taskList: Task[] = getTasks()): void {
-  const list = document.querySelector<HTMLUListElement>("#task-list");
-  const count = document.querySelector<HTMLElement>("#task-count");
-  const emptyState = document.querySelector<HTMLElement>("#empty-state");
+export function renderTasks(
+  taskList: Task[] = getTasks(),
+): void {
+  const list =
+    document.querySelector<HTMLUListElement>("#task-list");
+  const count =
+    document.querySelector<HTMLElement>("#task-count");
+  const emptyState =
+    document.querySelector<HTMLElement>("#empty-state");
 
   if (!list || !count || !emptyState) {
     return;
@@ -326,23 +394,34 @@ export function renderStatistics(): void {
   const todo = getTasksByStatus("todo").length;
   const inProgress = getTasksByStatus("in-progress").length;
   const completed = getCompletedTasks().length;
-  const rate = total === 0 ? 0 : Math.round((completed / total) * 100);
+  const rate =
+    total === 0 ? 0 : Math.round((completed / total) * 100);
 
-  const totalElement = document.querySelector<HTMLElement>("#total-tasks");
-  const todoElement = document.querySelector<HTMLElement>("#todo-tasks");
+  const totalElement =
+    document.querySelector<HTMLElement>("#total-tasks");
+  const todoElement =
+    document.querySelector<HTMLElement>("#todo-tasks");
   const progressElement =
-    document.querySelector<HTMLElement>("#in-progress-tasks");
+    document.querySelector<HTMLElement>(
+      "#in-progress-tasks",
+    );
   const completedElement =
     document.querySelector<HTMLElement>("#completed-tasks");
-  const rateElement = document.querySelector<HTMLElement>("#completion-rate");
-  const progress = document.querySelector<HTMLProgressElement>(
-    "#completion-progress",
+  const rateElement = document.querySelector<HTMLElement>(
+    "#completion-rate",
   );
+  const progress =
+    document.querySelector<HTMLProgressElement>(
+      "#completion-progress",
+    );
 
-  if (totalElement) totalElement.textContent = String(total);
+  if (totalElement)
+    totalElement.textContent = String(total);
   if (todoElement) todoElement.textContent = String(todo);
-  if (progressElement) progressElement.textContent = String(inProgress);
-  if (completedElement) completedElement.textContent = String(completed);
+  if (progressElement)
+    progressElement.textContent = String(inProgress);
+  if (completedElement)
+    completedElement.textContent = String(completed);
   if (rateElement) rateElement.textContent = `${rate}%`;
 
   if (progress) {
@@ -357,9 +436,10 @@ export function renderApp(): void {
   //renderLastSaved();
   //showStorageError(getStorageError());
 
-  const clearButton = document.querySelector<HTMLButtonElement>(
-    "#clear-tasks-button",
-  );
+  const clearButton =
+    document.querySelector<HTMLButtonElement>(
+      "#clear-tasks-button",
+    );
 
   if (clearButton) {
     clearButton.disabled = getTaskCount() === 0;
